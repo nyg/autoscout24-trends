@@ -4,17 +4,17 @@ version = "1.0.0"
 description = "AutoScout24 car listings crawler"
 requires-python = ">=3.14"
 dependencies = [
-    "boto3==1.43.121",
+    "boto3==1.44.13",
     "jinja2==3.1.6",
     "njsparser==2.16",
     "pillow==13.0.0",
-    "psycopg[binary]==3.3.6",
+    "psycopg[binary]==3.3.9",
     "python-dotenv==1.2.4",
     "requests==2.34.2",
-    "resend==2.50.0",
-    "scrapy==2.19.0",
+    "resend==2.56.2",
+    "scrapy==2.20.0",
     "scrapy-seleniumbase-cdp==2.1.1",
-    "seleniumbase==4.56.5",
+    "seleniumbase==4.59.1",
 ]
 
 [build-system]
