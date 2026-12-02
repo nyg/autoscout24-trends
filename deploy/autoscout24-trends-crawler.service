@@ -1,0 +1,12 @@
+[Unit]
+Description=AutoScout24 Trends crawler
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# The user manager has no XDG variables and a minimal PATH, so the service gets those of the shell that installed it.
+Environment="PATH=@PATH@" "XDG_CONFIG_HOME=@CONFIG_HOME@" "XDG_DATA_HOME=@DATA_HOME@" "XDG_STATE_HOME=@STATE_HOME@"
+EnvironmentFile=@CONFIG_HOME@/autoscout24-trends/env
+WorkingDirectory=@CHECKOUT@/crawler
+ExecStart=@CHECKOUT@/crawler/run-spiders.sh

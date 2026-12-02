@@ -1,8 +1,17 @@
 import logging
+import os
 import platform
+from pathlib import Path
 
 from dotenv import load_dotenv
 
+
+def _config_home():
+    path = os.environ.get('XDG_CONFIG_HOME', '')
+    return Path(path) if os.path.isabs(path) else Path.home() / '.config'
+
+
+load_dotenv(_config_home() / 'autoscout24-trends' / 'env')
 load_dotenv()
 logging.getLogger('njsparser').setLevel(logging.ERROR)
 logging.getLogger('scrapy_seleniumbase_cdp').setLevel(logging.DEBUG)

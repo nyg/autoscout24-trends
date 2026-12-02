@@ -1,0 +1,8 @@
+[Unit]
+Description=Daily AutoScout24 Trends crawl
+
+[Timer]
+OnCalendar=*-*-* 21:30
+
+[Install]
+WantedBy=timers.target
