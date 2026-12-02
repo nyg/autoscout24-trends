@@ -1,4 +1,4 @@
-.PHONY: install build install-service uninstall-service crawl status logs
+.PHONY: check-env install build install-service uninstall-service crawl status logs
 
 APP := autoscout24-trends
 FRONTEND := $(APP)-frontend
@@ -12,6 +12,9 @@ ENV_FILE := $(CONFIG_HOME)/$(APP)/env
 # A % in a unit file starts a systemd specifier.
 UNIT_PATH := $(subst %,%%,$(PATH))
 
+check-env:
+	@test -f $(ENV_FILE) || { echo "Create $(ENV_FILE) first, from crawler/.env.example"; exit 1; }
+
 install:
 	cd crawler && uv sync --no-managed-python
 	cd frontend && pnpm install --frozen-lockfile
@@ -19,8 +22,7 @@ install:
 build: install
 	cd frontend && pnpm build
 
-install-service: build
-	@test -f $(ENV_FILE) || { echo "Create $(ENV_FILE) first, from crawler/.env.example"; exit 1; }
+install-service: check-env build
 	mkdir -p $(UNIT_DIR)
 	for unit in $(UNITS); do \
 		sed -e 's|@CHECKOUT@|$(CURDIR)|g' -e 's|@PATH@|$(UNIT_PATH)|g' \
