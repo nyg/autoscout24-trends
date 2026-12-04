@@ -46,7 +46,7 @@ createdb autoscout24_trends
 psql -d autoscout24_trends -f SCHEMA.sql
 ```
 
-Create a `.env` file in the crawler directory (see `.env.example`):
+Put the settings in `$XDG_CONFIG_HOME/autoscout24-trends/env` (`~/.config/autoscout24-trends/env` by default), the file the systemd units read too, or in a `.env` in the crawler directory (see `.env.example`). A variable already in the environment wins over both files, and the XDG file wins over `.env`:
 
 ```env
 PGSQL_URL=postgresql://username:password@localhost:5432/autoscout24_trends
@@ -94,9 +94,9 @@ Run all active searches (creates `.venv` if needed, updates dependencies, then s
 ./run-spiders.sh
 ```
 
-### Cron Job
+### Scheduling
 
-Schedule daily crawls:
+`make install-service` at the repository root runs a crawl every day with a systemd timer, see [Running it on a server](../README.md#running-it-on-a-server). With cron instead:
 
 ```bash
 crontab -e

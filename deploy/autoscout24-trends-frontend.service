@@ -1,0 +1,23 @@
+[Unit]
+Description=AutoScout24 Trends frontend
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# The user manager has no XDG variables and a minimal PATH, so the service gets those of the shell that installed it.
+Environment="PATH=@PATH@" "XDG_CONFIG_HOME=@CONFIG_HOME@" "XDG_DATA_HOME=@DATA_HOME@" "XDG_STATE_HOME=@STATE_HOME@"
+Environment=HOST=127.0.0.1 PORT=3000 NEXT_TELEMETRY_DISABLED=1
+EnvironmentFile=@CONFIG_HOME@/autoscout24-trends/env
+WorkingDirectory=@CHECKOUT@/frontend
+ExecStart=/usr/bin/env node node_modules/next/dist/bin/next start --hostname ${HOST} --port ${PORT}
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=@CHECKOUT@/frontend/.next
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target

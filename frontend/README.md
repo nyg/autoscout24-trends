@@ -41,6 +41,8 @@ R2_BUCKET_NAME=autoscout24-trends
 
 `PGSQL_URL` is all that is needed to browse listings. The R2 variables are used by `src/lib/r2.js` to delete and list objects, and must point at the same bucket the crawler writes to. Without them the reconciliation scan in Settings refuses to run, and the image cleanup actions still delete their database rows but report the objects they could not remove as orphaned rather than failing silently.
 
+To run it on a server, see [Running it on a server](../README.md#running-it-on-a-server).
+
 The Google Maps API key, home address and summary-email recipient are not environment variables — they are stored in the database `config` table and edited in the Settings page.
 
 ## Usage
