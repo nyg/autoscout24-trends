@@ -32,7 +32,7 @@ Repository conventions and architecture notes for contributors — human or agen
 
 ## Running it on a server
 
-On Linux, `make install-service` runs the frontend as a systemd user service and the crawler every day with a systemd timer. Run it from a login shell that has the crawler's requirements (Chromium, Xvfb, pyenv's Python 3.14 and uv, see the [crawler README](crawler/README.md#installation)), Node.js and pnpm on its `PATH`.
+On Linux, `make install-service` runs the frontend as a systemd user service and the crawler every day with a systemd timer. Run it from a login shell that has the crawler's requirements (Chromium, Xvfb, Python 3.14 and uv, see the [crawler README](crawler/README.md#installation)), Node.js and pnpm on its `PATH`.
 
 ```bash
 git clone https://github.com/nyg/autoscout24-trends.git ~/.local/opt/autoscout24-trends

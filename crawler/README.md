@@ -29,15 +29,15 @@ Install system dependencies:
 sudo apt install chromium xvfb
 ```
 
-Install Python 3.14 with [pyenv](https://github.com/pyenv/pyenv), then [uv](https://docs.astral.sh/uv/getting-started/installation/), and sync dependencies:
+Install Python 3.14, with the version manager of your choice, then [uv](https://docs.astral.sh/uv/getting-started/installation/), and sync dependencies:
 
 ```bash
 uv sync --no-managed-python
 ```
 
-`--no-managed-python` makes uv use pyenv's Python and fail rather than download its own. `run-spiders.sh` passes it too, and puts pyenv's shims on `PATH` (from `$PYENV_ROOT`, default `~/.local/share/pyenv`) so that it also works from cron.
+`--no-managed-python` makes uv use a Python from `PATH` and fail rather than download its own. `run-spiders.sh` passes it too, and uses the `PATH` it is started with.
 
-`.python-version` pins the crawler to 3.14, whatever pyenv's global version is: `pythonmonkey`, `pydantic-core` and `orjson`, among others, have no 3.15 wheels for aarch64 at their locked versions. pyenv and uv both read it, so the newest installed 3.14.x is used.
+`.python-version` pins the crawler to 3.14, whatever the global version is: `pythonmonkey`, `pydantic-core` and `orjson`, among others, have no 3.15 wheels for aarch64 at their locked versions. uv reads it, and so do pyenv and mise (with `idiomatic_version_file_enable_tools` including `python`), so the newest installed 3.14.x is used.
 
 Create a PostgreSQL database and initialize the schema:
 
@@ -103,8 +103,11 @@ crontab -e
 ```
 
 ```cron
+PATH=/output/of/echo/$PATH/in/a/login/shell
 0 0 * * * /path/to/crawler/run-spiders.sh
 ```
+
+Cron runs with a minimal `PATH`, so set it to the one of a login shell, where uv, Python 3.14 and Node.js are found.
 
 Logs are written to `$XDG_STATE_HOME/autoscout24-trends/` (defaults to `~/.local/state/autoscout24-trends/`) with daily rotation and 30-day retention, so the cron entry needs no shell-level output redirection.
 
