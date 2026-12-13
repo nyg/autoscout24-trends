@@ -31,7 +31,9 @@ install-service: check-env build
 	done
 	systemctl --user daemon-reload
 	systemctl --user enable $(FRONTEND).service $(CRAWLER).timer
-	systemctl --user restart $(FRONTEND).service $(CRAWLER).timer
+	systemctl --user restart $(FRONTEND).service
+# Restarting the timer makes systemd 252 (Debian 12) start a crawl at once. daemon-reload already applies changes to it.
+	systemctl --user start $(CRAWLER).timer
 	loginctl enable-linger
 
 uninstall-service:
