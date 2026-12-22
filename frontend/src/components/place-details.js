@@ -114,7 +114,6 @@ export default function PlaceDetails({ sellerName, zipCode, city, apiKey }) {
          {place && (
             <>
                {place.photoUrl && (
-                  // eslint-disable-next-line @next/next/no-img-element
                   <img
                      src={place.photoUrl}
                      alt={place.name}
