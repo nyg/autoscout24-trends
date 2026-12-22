@@ -120,7 +120,6 @@ export default function Lightbox({ images: initialImages, initialIndex = 0, onCl
             className="overflow-auto max-h-full max-w-full"
             onClick={e => e.stopPropagation()}
          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
                src={currentUrl}
                alt={`Image ${index + 1} of ${images.length}`}
